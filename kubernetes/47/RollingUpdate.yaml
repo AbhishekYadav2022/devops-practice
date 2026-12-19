@@ -1,0 +1,19 @@
+apiVersion: app/v1
+kind: Deployment
+metadata:
+  name: rolling-update-example
+  labels:
+    app: echo-application
+    env: test
+    version: v1.0.0
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # The default value is 25%.
+      # maxUnavailable is an optional field that specifies the maximum number of Pods that can be unavailable during the update process.
+      maxUnavailable: 20% # The value can be an absolute number (for example, 5) or a percentage of desired Pods (for example, 10%).
+      # maxSurge is an optional field that specifies the maximum number of Pods that can be created over the desired number of Pods.
+      maxSurge: 20% # The value can be an absolute number (for example, 5) or a percentage of desired Pods (for example, 10%).
+
+selector: 

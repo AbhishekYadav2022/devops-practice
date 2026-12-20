@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: green-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: echo
+      version: green
+  template:
+    metadata:
+      labels:
+        app: echo
+        version: green
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args:
+            - "-text=Hello from Green - V2"
+          ports:
+            - containerPort: 5678

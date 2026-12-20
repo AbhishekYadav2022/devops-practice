@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: echo
+      version: blue
+  template:
+    metadata:
+      labels:
+        app: echo
+        version: blue
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args:
+            - "-text=Hello from Blue - V1"
+          ports:
+            - containerPort: 5678

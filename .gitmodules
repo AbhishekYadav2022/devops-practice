@@ -1,0 +1,3 @@
+[submodule "projects/devops-fastapi-api"]
+	path = projects/devops-fastapi-api
+	url = https://github.com/AbhishekYadav2022/devops-fastapi-api.git
